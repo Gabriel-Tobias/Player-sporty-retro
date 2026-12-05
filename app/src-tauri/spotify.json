@@ -1,0 +1,5 @@
+{
+  "client_id": "7976f830ff0242a3b7082f56d6e4c84c",
+  "redirect_uri": "http://127.0.0.1:8888/callback",
+  "scopes": "streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state user-library-read playlist-read-private playlist-read-collaborative user-top-read user-follow-read user-read-recently-played"
+}

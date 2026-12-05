@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html><meta charset="utf-8"><title>Gramofone</title><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Georgia,serif;color:#f3e6cf;overflow:hidden;background:#2a160a}
+.wood{position:fixed;inset:0;z-index:-3;background:repeating-linear-gradient(90deg,#0000 0 180px,#0000004d 180px 183px),repeating-linear-gradient(1deg,#5a3018 0 6px,#6b3a1d 6px 9px,#4e2914 9px 15px,#633519 15px 22px)}
+.glow{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 50% 38%,#ffb34755,transparent 50%);animation:fl 4s ease-in-out infinite alternate}@keyframes fl{to{opacity:.6}}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85));pointer-events:none}
+body:after{content:"";position:fixed;inset:0;opacity:.1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .4s steps(3) infinite}@keyframes gr{50%{transform:translate(-3px,2px)}}
+h1{letter-spacing:10px;font-size:13px;opacity:.6;font-weight:normal;margin:0 0 6px}
+.g{position:relative;width:520px;height:440px;filter:drop-shadow(0 25px 30px #000c)}
+.horn{transform-origin:330px 228px;animation:sw 6s ease-in-out infinite alternate}@keyframes sw{to{transform:rotate(-1.5deg)}}
+.shine{animation:sh 2.5s linear infinite}@keyframes sh{from{transform:translateX(-140px)}to{transform:translateX(140px)}}
+.info{margin-top:4px;display:flex;align-items:center;gap:18px;padding:14px 22px;border-radius:14px;background:rgba(30,14,5,.45);border:1px solid #c9a24a55;backdrop-filter:blur(6px)}
+.cv{width:64px;height:64px;border-radius:6px;background:linear-gradient(135deg,#ff5f6d,#ffc371 50%,#6a5af9);box-shadow:0 0 0 3px #c9a24a,0 8px 16px #000;filter:sepia(.35)}
+.t b{font-size:20px;display:block;font-weight:normal;letter-spacing:1px}.t span{opacity:.65;font-size:14px;font-style:italic}
+.ctl{display:flex;gap:12px;align-items:center;margin-left:10px}.ctl button{width:42px;height:42px;border-radius:50%;border:1px solid #c9a24a88;background:rgba(40,20,8,.5);color:#f3e6cf;font-size:15px;cursor:pointer;transition:.2s}.ctl button:hover{background:rgba(201,162,74,.25);transform:scale(1.08)}.ctl button.p{width:54px;height:54px;font-size:18px;background:radial-gradient(#f0d27a,#9a7426);color:#2a1406;border:0;box-shadow:0 0 22px #e8c66a88}
+.notes text{fill:#e8c66a;font-size:22px;opacity:0;animation:nt 4s linear infinite}@keyframes nt{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}100%{opacity:0;transform:translate(-50px,-110px)}}
+</style>
+<div class="wood"></div><div class="glow"></div><h1>GRAMOFONE</h1>
+<svg class="g" viewBox="0 0 520 440">
+<defs>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".35" stop-color="#e0b04a"/><stop offset=".7" stop-color="#a8761f"/><stop offset="1" stop-color="#6a4510"/></linearGradient>
+<radialGradient id="in" cx=".62" cy=".62" r=".75"><stop offset="0" stop-color="#0e0600"/><stop offset=".35" stop-color="#4a2c08"/><stop offset=".8" stop-color="#c08a2a"/><stop offset="1" stop-color="#f5d27a"/></radialGradient>
+<linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f5329"/><stop offset=".5" stop-color="#6a3a19"/><stop offset="1" stop-color="#3d200c"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8683a"/><stop offset="1" stop-color="#7a4520"/></linearGradient>
+<linearGradient id="cov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f6d"/><stop offset=".5" stop-color="#ffc371"/><stop offset="1" stop-color="#6a5af9"/></linearGradient>
+<radialGradient id="vin"><stop offset="0" stop-color="#222"/><stop offset="1" stop-color="#0a0a0a"/></radialGradient>
+<clipPath id="dc"><ellipse cx="230" cy="316" rx="120" ry="22"/></clipPath>
+</defs>
+<!-- caixa -->
+<rect x="92" y="418" width="22" height="14" rx="3" fill="#2a1406"/><rect x="366" y="418" width="22" height="14" rx="3" fill="#2a1406"/>
+<path d="M80 322 L400 322 L400 412 Q400 422 390 422 L90 422 Q80 422 80 412 Z" fill="url(#box)" stroke="#2a1406" stroke-width="2"/>
+<rect x="102" y="342" width="276" height="62" rx="6" fill="none" stroke="#d8b25a" stroke-width="2" opacity=".8"/>
+<rect x="110" y="350" width="260" height="46" rx="4" fill="none" stroke="#d8b25a" stroke-width="1" opacity=".4"/>
+<ellipse cx="240" cy="373" rx="14" ry="8" fill="url(#brass)"/>
+<path d="M70 312 L410 312 L410 324 L70 324 Z" fill="url(#top)" stroke="#2a1406" stroke-width="1.5"/>
+<!-- manivela -->
+<rect x="400" y="362" width="36" height="7" rx="3" fill="url(#brass)"/><rect x="432" y="350" width="9" height="34" rx="4" fill="#3a2210"/>
+<g id="disco">
+<ellipse cx="230" cy="314" rx="130" ry="25" fill="#3a2210"/>
+<ellipse cx="230" cy="310" rx="120" ry="22" fill="url(#vin)"/>
+<g fill="none" stroke="#333" stroke-width=".8"><ellipse cx="230" cy="310" rx="108" ry="19.5"/><ellipse cx="230" cy="310" rx="95" ry="17"/><ellipse cx="230" cy="310" rx="82" ry="14.6"/><ellipse cx="230" cy="310" rx="68" ry="12"/><ellipse cx="230" cy="310" rx="55" ry="9.8"/></g>
+<g clip-path="url(#dc)" transform="translate(0,-6)"><rect class="shine" x="200" y="290" width="40" height="50" fill="#fff" opacity=".12" transform="skewX(-30)"/></g>
+<ellipse cx="230" cy="310" rx="36" ry="6.5" fill="url(#cov)"/><circle cx="230" cy="310" r="2" fill="#ddd"/>
+<!-- braço -->
+</g><g id="braco"><rect x="340" y="290" width="18" height="24" rx="3" fill="url(#brass)" stroke="#5e3d0c"/>
+<path d="M349 296 Q330 300 288 304" stroke="url(#brass)" stroke-width="7" fill="none" stroke-linecap="round"/>
+<ellipse cx="282" cy="303" rx="12" ry="9" fill="url(#brass)" stroke="#5e3d0c"/><line x1="282" y1="310" x2="280" y2="316" stroke="#ccc" stroke-width="1.5"/>
+<!-- pescoço e corneta -->
+</g><g class="horn">
+<path d="M349 292 C360 266 354 244 332 230" stroke="url(#brass)" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M326 222 C300 200 250 165 205 30 L262 205 C292 220 318 232 336 236 Z" fill="url(#brass)" stroke="#5e3d0c" stroke-width="1.5"/>
+<path d="M326 222 C290 200 200 150 105 70 C80 130 150 200 262 205 C292 220 318 232 336 236 Z" fill="url(#brass)" stroke="#5e3d0c" stroke-width="1.5"/>
+<g stroke="#6a4510" stroke-width="1.2" fill="none" opacity=".55"><path d="M330 228 C280 200 200 150 120 64"/><path d="M331 229 C290 205 230 160 170 36"/><path d="M332 231 C295 215 260 180 250 60"/><path d="M332 232 C290 222 220 215 140 182"/><path d="M333 233 C290 225 250 222 220 205"/></g>
+<ellipse cx="178" cy="118" rx="112" ry="80" transform="rotate(-28 178 118)" fill="url(#in)" stroke="#ffe08a" stroke-width="6"/>
+<ellipse cx="178" cy="118" rx="112" ry="80" transform="rotate(-28 178 118)" fill="none" stroke="#8a5f18" stroke-width="1.5"/>
+<path d="M85 120 Q95 60 160 40" stroke="#fff8d0" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+</g>
+<g class="notes"><text x="110" y="110">&#9834;</text><text x="150" y="80" style="animation-delay:1.3s">&#9835;</text><text x="90" y="150" style="animation-delay:2.6s">&#9833;</text></g>
+</svg>
+<div class="info"><div class="cv"></div><div class="t"><b>Música de Exemplo</b><span>Artista Exemplo</span></div><div class="ctl"><button>&#9198;</button><button class="p">&#9208;</button><button>&#9197;</button></div></div>
+<style>#braco{transform-origin:349px 300px;transition:transform .4s}#braco.up{transform:rotate(18deg)}#disco{transition:transform .6s cubic-bezier(.5,0,.5,1),opacity .6s}#disco.out{transform:translateX(-340px);opacity:0}#disco.in{transition:none;transform:translateX(340px);opacity:0}body.pz *{animation-play-state:paused!important}</style><script>const S=[['M\u00fasica de Exemplo','Artista Exemplo',['#ff5f6d','#ffc371','#6a5af9']],['Noite de Neon','Banda Retr\u00f4',['#00c6ff','#7b2ff7','#3a1c71']],['Estrada Antiga','Os Viajantes',['#f7971e','#e44d26','#c0392b']]];
+let i=0,busy=0;const w=ms=>new Promise(r=>setTimeout(r,ms)),g=c=>'linear-gradient(135deg,'+c[0]+','+c[1]+' 50%,'+c[2]+')',$=q=>document.querySelector(q);
+const ib=$('.info b'),is=$('.info span');function txt(s){ib.textContent=s[0];is.textContent=s[1]}function fade(o){[ib,is].forEach(e=>{e.style.transition='opacity .3s';e.style.opacity=o?0:1})}
+function enter(e){e.classList.remove('out');e.classList.add('in');void e.getBoundingClientRect();e.classList.remove('in')}
+async function troca(n){if(busy)return;busy=1;i=(i+n+S.length)%S.length;await anim(S[i]);busy=0}
+const b=document.querySelectorAll('.ctl button');b[0].onclick=()=>troca(-1);b[2].onclick=()=>troca(1);let tc=1;b[1].onclick=()=>{tc=!tc;b[1].innerHTML=tc?'&#9208;':'&#9654;';document.body.classList.toggle('pz',!tc)};const dk=$('#disco'),br=$('#braco');
+async function anim(s){br.classList.add('up');await w(420);dk.classList.add('out');fade(1);await w(620);document.querySelectorAll('#cov stop').forEach((t,k)=>t.setAttribute('stop-color',s[2][k]));$('.cv').style.background=g(s[2]);txt(s);enter(dk);fade(0);await w(640);br.classList.remove('up');await w(400)}</script>

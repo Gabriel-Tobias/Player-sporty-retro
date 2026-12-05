@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="utf-8"><title>Vitrola</title>
+<link rel="stylesheet" href="../retro.css">
+<style>
+.pl{position:relative;width:560px;height:394px;border-radius:14px;
+  background-color:#2b1a0e;background-image:var(--madeira);border:6px solid #160b04;
+  box-shadow:0 34px 50px #000d,inset 0 0 24px #000,inset 0 1px 0 #ffffff1a}
+.pl::before{content:"";position:absolute;inset:14px;border-radius:6px;
+  background:repeating-linear-gradient(90deg,#ffffff06 0 1px,#0000 1px 3px),linear-gradient(180deg,#2e2b28,#191715);
+  box-shadow:inset 0 2px 8px #000,0 1px 0 #ffffff14}
+.dobra{position:absolute;top:-10px;width:46px;height:12px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#9a968e,#4a4743)}
+/* prato */
+.prato{position:absolute;left:39px;top:30px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,#0000 0 69%,#1b1b1b 69.5% 100%);
+  box-shadow:0 0 0 6px #b8b4ab,0 0 0 7px #000,0 10px 20px #000c}
+.prato::before{content:"";position:absolute;inset:-6px;border-radius:50%;
+  background:repeating-conic-gradient(#3a3835 0 2deg,#d6d2c8 2deg 4deg);-webkit-mask:radial-gradient(circle,#0000 0 96%,#000 96.5%);opacity:.7;animation:rt-gira 1.8s linear infinite}
+.dw{position:absolute;inset:0;transition:transform .6s cubic-bezier(.5,0,.5,1),opacity .6s}
+.dw.out{transform:translateX(-120%) rotate(-40deg);opacity:0}
+.dw.in{transition:none;transform:translateY(-120%);opacity:0}
+.disco{position:absolute;inset:12px;border-radius:50%;animation:rt-gira 1.8s linear infinite;
+  background:conic-gradient(from 20deg,#fff0,#ffffff1f 8%,#fff0 18%,#fff0 50%,#ffffff1f 58%,#fff0 68%),
+    radial-gradient(circle,#0000 0 34%,#050505 34.5% 37%,#0000 37.5% 96%,#050505 96.5%),
+    repeating-radial-gradient(#141414 0 1px,#090909 1px 3px);box-shadow:0 0 0 1px #000}
+.disco .rotulo{position:absolute;inset:33%;border-radius:50%;background:var(--capa);transition:background .3s;
+  box-shadow:inset 0 0 0 2px #0004,inset 0 0 0 9px #ffffff14}
+.disco .rotulo::before{content:"";position:absolute;left:18%;right:18%;top:24%;height:3px;border-radius:2px;background:#fff8;box-shadow:0 7px 0 #fff5}
+.disco .rotulo::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#777);box-shadow:0 1px 3px #000}
+/* braço */
+.pivo{position:absolute;left:434px;top:50px;width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#d8d5cd,#7a776f 55%,#33312d);box-shadow:0 6px 10px #000c,inset 0 1px 0 #fff8}
+.apoio{position:absolute;left:400px;top:302px;width:26px;height:16px;border-radius:3px;background:linear-gradient(180deg,#5a5853,#2a2826);box-shadow:0 3px 5px #000a}
+.arm{position:absolute;left:452px;top:68px;width:16px;height:252px;transform-origin:8px 8px;transform:rotate(12deg);transition:transform 1s cubic-bezier(.4,.1,.2,1);z-index:3}
+body:not(.pz) .arm:not(.up){transform:rotate(calc(38deg + var(--p,0) * 15deg))}
+.arm::before{content:"";position:absolute;left:1px;top:-44px;width:14px;height:34px;border-radius:3px;background:linear-gradient(90deg,#3a3835,#8a877f 45%,#3a3835);box-shadow:0 3px 5px #000a}
+.arm i{position:absolute;left:5px;top:6px;width:6px;height:222px;border-radius:3px;background:linear-gradient(90deg,#8a8780,#f2efe8 45%,#8a8780);box-shadow:3px 5px 6px #0009}
+.arm b{position:absolute;left:-1px;top:222px;width:18px;height:30px;border-radius:3px;background:linear-gradient(90deg,#1e1d1c,#46433f);box-shadow:3px 5px 6px #000a;transform:rotate(-14deg)}
+.arm b::after{content:"";position:absolute;right:-9px;top:6px;width:10px;height:3px;background:#bbb;border-radius:2px}
+/* controles da vitrola */
+.vel{position:absolute;left:400px;bottom:28px;display:flex;gap:6px}
+.vel span{font-size:10px;font-weight:700;letter-spacing:.06em;padding:4px 7px;border-radius:2px;background:linear-gradient(180deg,#e6e2d8,#a9a59a);color:#2a2622;box-shadow:0 3px 0 #5e5b54}
+.vel span.on{transform:translateY(2px);box-shadow:0 1px 0 #5e5b54;color:#9a3d06}
+.led{position:absolute;left:510px;bottom:36px;width:8px;height:8px;border-radius:50%;background:#3a1a0a}
+body:not(.pz) .led{background:#ff3b2e;box-shadow:0 0 6px #ff3b2e,0 0 12px #ff3b2e88}
+.marca{position:absolute;right:26px;top:24px;white-space:nowrap;font-size:9px;letter-spacing:.35em;font-weight:700;color:#d8d2c4aa}
+</style></head>
+<body>
+<div class="rt-palco">
+  <div class="pl">
+    <i class="dobra" style="left:90px"></i><i class="dobra" style="right:90px"></i>
+    <div class="prato"><div class="dw" id="dw"><div class="disco"><div class="rotulo"></div></div></div></div>
+    <div class="apoio"></div><div class="pivo"></div><div class="arm" id="arm"><i></i><b></b></div>
+    <div class="vel"><span class="on">33</span><span>45</span><span>78</span></div><i class="led"></i>
+    <div class="marca">STEREO · DIRECT DRIVE</div>
+  </div>
+</div>
+<script src="../retro.js"></script>
+<script>
+const w=Retro.w;
+Retro.init({tema:'vitrola',placa:'VITROLA',luz:'#ffb34750',
+  anim:async(s,n,aplicar)=>{arm.classList.add('up');await w(700);dw.classList.add('out');await w(620);
+    aplicar();dw.classList.remove('out');dw.classList.add('in');void dw.offsetWidth;dw.classList.remove('in');
+    await w(640);arm.classList.remove('up');await w(500)}});
+</script>
+</body></html>

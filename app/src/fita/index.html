@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="utf-8"><title>Fita Cassete</title>
+<link rel="stylesheet" href="../retro.css">
+<style>
+.deck{position:relative;padding:18px;border-radius:22px;perspective:1000px;
+  background:linear-gradient(180deg,#2c2b2e,#161518);box-shadow:0 30px 50px #000c,inset 0 1px 0 #ffffff22,inset 0 0 0 1px #000}
+.deck::before{content:"";position:absolute;inset:8px;border-radius:16px;background:#0a0a0b;box-shadow:inset 0 4px 14px #000}
+.deck-tag{position:absolute;left:24px;bottom:-24px;font-size:9px;letter-spacing:.3em;color:#ffffff55;font-weight:700}
+.deck-tag b{color:var(--ambar);margin-right:8px;text-shadow:0 0 6px var(--ambar2)}
+.lid{position:absolute;inset:6px;border-radius:17px;z-index:3;pointer-events:none;transform-origin:top;transition:transform .45s ease;
+  background:linear-gradient(160deg,#ffffff26,#ffffff06 40%,#ffffff10);border:2px solid #ffffff2a;box-shadow:inset 0 1px 0 #ffffff44}
+.deck.open .lid{transform:rotateX(78deg)}
+
+.k{position:relative;width:460px;height:290px;border-radius:14px;z-index:1;
+  background:linear-gradient(160deg,#3c3c42,#1e1e23 60%,#16161a);border:1px solid #000;
+  box-shadow:inset 0 1px 0 #ffffff33,inset 0 -2px 0 #0008,0 6px 12px #000a;
+  transition:transform .5s cubic-bezier(.5,0,.5,1),opacity .5s}
+.k.out{transform:translateY(-135%) rotate(-8deg);opacity:0}
+.k.in{transition:none;transform:translateY(135%) rotate(6deg);opacity:0}
+.paraf{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#aaa,#444);box-shadow:0 1px 1px #000}
+.paraf::after{content:"";position:absolute;left:2px;right:2px;top:4px;height:2px;background:#222;transform:rotate(35deg)}
+
+.lab{position:absolute;top:16px;left:20px;right:20px;height:196px;border-radius:6px;overflow:hidden;
+  background:var(--creme);box-shadow:0 2px 4px #0008}
+.lab .linha{position:absolute;left:44px;right:16px;top:10px;height:36px;
+  background:repeating-linear-gradient(180deg,#0000 0 17px,#9fb4d6aa 17px 18px);
+  font-family:var(--f-mao);font-size:19px;color:var(--tinta);line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(-.8deg)}
+.lab .lado{position:absolute;left:12px;top:8px;width:26px;height:36px;font-size:30px;font-weight:700;color:var(--tinta);font-stretch:condensed}
+.lab .listras{position:absolute;left:0;right:0;top:54px;height:104px;transition:background .3s;
+  background:linear-gradient(180deg,var(--c1) 0 33.3%,var(--c2) 0 66.6%,var(--c3) 0)}
+.lab .rod{position:absolute;left:14px;right:14px;bottom:8px;display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.18em;color:#4a4a6a}
+.win{position:absolute;left:50%;top:66px;width:270px;height:80px;margin-left:-135px;border-radius:12px;overflow:hidden;
+  background:#120d0a;box-shadow:inset 0 3px 8px #000,0 0 0 3px #0008}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#ffffff2a 0 22%,#0000 40%,#0000 80%,#ffffff10);pointer-events:none}
+.pack{position:absolute;top:50%;border-radius:50%;transform:translate(-50%,-50%);
+  background:repeating-radial-gradient(#4a2a14 0 1px,#3a200f 1px 2px);box-shadow:0 0 0 1px #000a}
+.pack.l{left:62px;width:calc(40px + (1 - var(--p,0)) * 62px);height:calc(40px + (1 - var(--p,0)) * 62px)}
+.pack.r{left:208px;width:calc(40px + var(--p,0) * 62px);height:calc(40px + var(--p,0) * 62px)}
+.hub{position:absolute;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;
+  background:radial-gradient(circle,#120d0a 0 5px,#0000 5.5px),repeating-conic-gradient(#f3f0e8 0 22deg,#bdb8ac 22deg 60deg);
+  box-shadow:0 0 0 2px #f3f0e8,0 0 0 3px #0006;animation:rt-gira 1.6s linear infinite}
+.hub.l{left:62px}.hub.r{left:208px}
+.bot{position:absolute;bottom:0;left:84px;right:84px;height:56px;background:linear-gradient(180deg,#2a2a2f,#18181c);
+  clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);box-shadow:inset 0 1px 0 #ffffff22}
+.bot i{position:absolute;bottom:14px;width:16px;height:16px;border-radius:50%;background:#050505;box-shadow:inset 0 2px 3px #000,0 1px 0 #ffffff1a}
+.bot i:nth-child(1){left:62px}.bot i:nth-child(2){right:62px}
+.bot b{position:absolute;bottom:18px;width:10px;height:8px;background:#050505;border-radius:1px}
+.bot b:nth-of-type(1){left:50%;margin-left:-26px}.bot b:nth-of-type(2){left:50%;margin-left:16px}
+</style></head>
+<body>
+<div class="rt-palco">
+  <div class="deck" id="deck"><div class="lid"></div>
+    <div class="k" id="k">
+      <i class="paraf" style="left:7px;top:7px"></i><i class="paraf" style="right:7px;top:7px"></i><i class="paraf" style="left:7px;bottom:7px"></i><i class="paraf" style="right:7px;bottom:7px"></i><i class="paraf" style="left:50%;margin-left:-5px;bottom:28px"></i>
+      <div class="lab"><div class="lado">A</div><div class="linha" id="linha"></div><div class="listras"></div>
+        <div class="win"><div class="pack l"></div><div class="pack r"></div><div class="hub l"></div><div class="hub r"></div></div>
+        <div class="rod"><span>PLAYER RETRÔ · TYPE II</span><span>C-90</span></div></div>
+      <div class="bot"><i></i><i></i><b></b><b></b></div>
+    </div>
+    <div class="deck-tag"><b>●</b>AUTO REVERSE · 3 HEAD</div>
+  </div>
+</div>
+<script src="../retro.js"></script>
+<script>
+const deck=document.getElementById('deck'),k=document.getElementById('k'),w=Retro.w;
+const rot=()=>{linha.textContent=Retro.atual.nome;document.querySelector('.lado').textContent=Retro.i%2?'B':'A'};
+Retro.init({tema:'fita',placa:'FITA CASSETE',luz:'#ff6a3d40',
+  anim:async(s,n,aplicar)=>{deck.classList.add('open');await w(450);k.classList.add('out');await w(520);
+    aplicar();rot();k.classList.remove('out');k.classList.add('in');void k.offsetWidth;k.classList.remove('in');
+    await w(560);deck.classList.remove('open');await w(450)}});
+rot();
+</script>
+</body></html>
