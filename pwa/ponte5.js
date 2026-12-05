@@ -3,7 +3,7 @@
 const s=document.createElement('style');s.textContent=`
 #tc:not(.full){inset:auto;border-radius:10px;z-index:50;gap:18px;box-shadow:0 0 0 1px #ffffff10}
 #tc:not(.full) .info b{font-size:20px}
-#tc:not(.full)>div:nth-of-type(2){transform:scale(var(--esc,1));transform-origin:center}@media (max-width:820px){#tc:not(.full){gap:10px!important;justify-content:center}#tc:not(.full)>div:nth-of-type(2){transform:none!important;zoom:var(--esc,1)}#tc:not(.full) .ctl{margin-top:4px}#tc:not(.full) .info b{font-size:20px}#tc .seta{display:none}}
+#tc:not(.full)>.seta.d+div{transform:scale(var(--esc,1));transform-origin:center}@media (max-width:820px){#tc:not(.full){gap:10px!important;justify-content:center}#tc:not(.full)>.seta.d+div{transform:none!important;zoom:var(--esc,1)}#tc:not(.full) .ctl{margin-top:4px}#tc:not(.full) .info b{font-size:20px}#tc .seta{display:none}}
 #tc:not(.full) .ctl{display:none}
 #tc .fs5{position:absolute;top:20px;right:66px;font-size:20px;cursor:pointer;opacity:.6;background:none;border:0;color:inherit}#tc .fs5:hover{opacity:1}
 .c4{isolation:isolate}.c4 .im{overflow:visible;z-index:auto}
