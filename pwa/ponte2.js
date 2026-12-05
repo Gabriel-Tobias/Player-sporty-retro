@@ -75,6 +75,6 @@ badd.onclick=e=>{if(st)menuAdd(st.track_window.current_track.uri,e.clientX-200,e
 estante=async function(){const e=document.getElementById('estante');if(!e||!localStorage.t)return;if(!PLS.length)await carregaPls();const n=document.getElementById('nfitas');if(n)n.textContent=PLS.length+1;
  e.innerHTML='<div class="lomb" data-l="1" style="--c:#8b3be0"><b></b><span>\u2665 M\u00fasicas Curtidas</span><b></b></div>'+PLS.map((p,i)=>`<div class="lomb" data-i="${i}" style="--c:${cores[i%6]}"><b></b><span>${esc(p.name)}</span><b></b></div>`).join('');
  e.onclick=ev=>{const x=ev.target.closest('.lomb');if(!x)return;x.dataset.l?curtidas():abrePl(PLS[+x.dataset.i]);};};
-let vtm;const girar0=girar;girar=function(){girar0();clearTimeout(vtm);vtm=setTimeout(()=>P&&P.setVolume(volume/100),120);};
+let vtm;const girar0=girar;girar=function(){girar0();clearTimeout(vtm);vtm=setTimeout(()=>{if(window.volRemoto&&window.volRemoto(volume))return;P&&P.setVolume(volume/100);},120);};
 const ready0=window.onSpotifyWebPlaybackSDKReady;window.onSpotifyWebPlaybackSDKReady=()=>{ready0();const w=setInterval(()=>{if(!P)return;clearInterval(w);P.addListener('ready',({device_id})=>{DEV=device_id;});},200);};
 if(localStorage.t){inicio();estante();}else{status('','Conectar ao Spotify');}
