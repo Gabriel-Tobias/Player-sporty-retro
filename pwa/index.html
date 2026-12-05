@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
 <meta charset="utf-8">
@@ -117,7 +117,7 @@ h3{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
 .item p{font-size:14px;margin-top:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item small{color:var(--fraco);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* --- LP (Ã¡lbuns) --- */
+/* --- LP (álbuns) --- */
 .vinil{position:relative;width:186px;height:156px}
 .vinil .disco{position:absolute;left:28px;top:6px;width:144px;height:144px;border-radius:50%;
   background:
@@ -157,7 +157,7 @@ h3{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
 .pl b{font-size:15px;font-weight:600}
 .pl small{font-size:12px}
 
-/* --- BotÃµes --- */
+/* --- Botões --- */
 .btn{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:9px 18px;margin:4px 6px 4px 0;cursor:pointer;
   font-size:13px;font-weight:700;letter-spacing:.03em;border:0;
   background:linear-gradient(180deg,#ffc04d,var(--ambar2));color:#1a1208;box-shadow:0 3px 0 #9a4d0b,0 5px 10px #0008;transition:.1s}
@@ -172,7 +172,7 @@ h3{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
 .trk small{margin-left:6px}
 .trk:hover{background:#ffffff0d}
 .trk.on{color:var(--ambar)}
-.trk.on::before{content:"â™ª";color:var(--ambar);font-size:15px;text-shadow:0 0 8px var(--ambar2)}
+.trk.on::before{content:"♪";color:var(--ambar);font-size:15px;text-shadow:0 0 8px var(--ambar2)}
 
 #q{width:100%!important;padding:13px 18px 13px 46px!important;border-radius:6px!important;border:1px solid #ffffff1c!important;
   background:#0d0b0a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb02e' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") 16px center/18px no-repeat!important;
@@ -192,7 +192,7 @@ input[type=color]{width:46px;height:30px;border:0;background:none;cursor:pointer
   background:linear-gradient(180deg,#1b1816,#100e0d);box-shadow:inset 0 0 0 1px var(--linha)}
 #fila{flex:1;overflow:auto;padding:0 12px 12px}
 
-/* toca-discos (mÃºsica atual) */
+/* toca-discos (música atual) */
 .fita.tocando{position:sticky;top:0;z-index:3;display:block;height:auto;margin:0 -12px 2px;padding:14px 12px 12px;cursor:default;
   border:0;border-radius:0;box-shadow:0 10px 14px -10px #000;background:#1b1816}
 .toca{position:relative;width:282px;height:204px;margin:0 auto;border-radius:10px;
@@ -242,7 +242,7 @@ input[type=color]{width:46px;height:30px;border:0;background:none;cursor:pointer
   background-image:repeating-linear-gradient(0deg,transparent 0 7px,#c9c0a822 7px 8px);border-radius:1px;color:var(--tinta);
   font-family:var(--f-mao);font-size:12px;line-height:24px;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ============ RECEIVER (rodapÃ©) ============ */
+/* ============ RECEIVER (rodapé) ============ */
 footer{grid-column:1/4;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 22px;border-radius:10px;
   border-left:16px solid #2b1a0e;border-right:16px solid #2b1a0e;border-image:none;
   background:
@@ -419,13 +419,13 @@ footer::after{right:-16px;border-radius:0 10px 10px 0}
 <body>
 
 <aside id="lateral" class="painel">
-  <div class="marca"><div class="lp"></div><div><b>PLAYER RETRÃ”</b><small>fitas, discos &amp; afins</small></div></div>
+  <div class="marca"><div class="lp"></div><div><b>PLAYER RETRÔ</b><small>fitas, discos &amp; afins</small></div></div>
   <nav id="nav">
-    <a class="on" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>InÃ­cio</a>
+    <a class="on" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
     <a data-v="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</a>
     <a data-v="bib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4v16M10 4v16M15 4l4 16"/></svg>Sua Biblioteca</a>
-    <a data-v="temas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><path d="M7 19l2-3h6l2 3"/></svg>Temas retrÃ´</a>
-    <a data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>ConfiguraÃ§Ãµes</a>
+    <a data-v="temas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><path d="M7 19l2-3h6l2 3"/></svg>Temas retrô</a>
+    <a data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Configurações</a>
   </nav>
   <div class="est"><h4>Minhas fitas <span id="nfitas"></span></h4><div id="estante"></div></div>
 </aside>
@@ -444,20 +444,20 @@ footer::after{right:-16px;border-radius:0 10px 10px 0}
   <div class="mini"><div id="mcapa"></div><p><b id="mnome"></b><small id="mart"></small></p></div>
   <div class="ctl">
     <div class="teclas">
-      <button id="bshuf" title="AleatÃ³rio"></button><button id="bprev" title="Anterior"></button><button id="bplay" title="Tocar/Pausar"></button><button id="bnext" title="PrÃ³xima"></button><button id="brep" title="Repetir"></button>
+      <button id="bshuf" title="Aleatório"></button><button id="bprev" title="Anterior"></button><button id="bplay" title="Tocar/Pausar"></button><button id="bnext" title="Próxima"></button><button id="brep" title="Repetir"></button>
     </div>
     <div class="pista"><span class="cont" id="cont">000</span><div class="bar" id="bar"><i id="prog"></i></div><span id="tempo">0:00</span></div>
   </div>
   <div class="lado">
     <div class="vus"><div class="vu"><i id="vuL"></i><span>L</span></div><div class="vu"><i id="vuR"></i><span>R</span></div></div>
-    <button id="blike" title="Curtir"></button><button id="badd" title="Adicionar Ã  playlist"></button>
+    <button id="blike" title="Curtir"></button><button id="badd" title="Adicionar à playlist"></button>
     <div class="anel" id="anel"><div class="knob" id="knob" title="Volume (arraste ou role)"><i></i></div></div><span id="vol"></span>
   </div>
 </footer>
 <div id="menu"></div>
 
 <script>
-/* ---------- Ã­cones ---------- */
+/* ---------- ícones ---------- */
 const svg=(p,o='fill="currentColor"')=>`<svg viewBox="0 0 24 24" ${o}>${p}</svg>`;
 const TR='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 const IC={
@@ -478,7 +478,7 @@ const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
 /* ---------- dados e estado (inalterado) ---------- */
 const cores=['#e0433b','#3b82e0','#e0b23b','#8b3be0','#3be09a','#e07a3b'];
-const M=Array.from({length:18},(_, i)=>({id:i,nome:'MÃºsica '+(i+1),art:'Artista '+(i%6+1),alb:i%6,c:cores[i%6],dur:150+(i*17)%90}));
+const M=Array.from({length:18},(_, i)=>({id:i,nome:'Música '+(i+1),art:'Artista '+(i%6+1),alb:i%6,c:cores[i%6],dur:150+(i*17)%90}));
 const S=JSON.parse(localStorage.getItem('retro')||'{}');S.pls=S.pls||[{nome:'Favoritas do Gabriel',m:[0,3,7]}];S.likes=S.likes||[];
 let salvar=()=>{localStorage.setItem('retro',JSON.stringify(S));setTimeout(estante,0)};
 let base=M.map(m=>m.id),ordem=[...base],pos=0,shuf=false,rep=0,toc=true,t=0,extra=[];
@@ -498,11 +498,11 @@ function render(){const m=atual();
   prog.style.width=(t/m.dur*100)+'%';tempo.textContent=mmss(m.dur);
   const lst=[...extra,...ordem.slice(pos+1)];
   fila.innerHTML=`<div class="fita tocando ${toc?'gira':''}" style="--c:${m.c};--p:${t/m.dur}">
-      <div class="toca"><div class="prato" style="animation-delay:-${(t*1000)%1800}ms"><div class="capa"></div></div><div class="braco"><i></i></div><span class="rpm">33â…“</span><span class="led"></span></div>
-      <div class="etq"><small>${toc?'TOCANDO':'PAUSADO'}</small>${m.nome} â€“ ${m.art}</div>
+      <div class="toca"><div class="prato" style="animation-delay:-${(t*1000)%1800}ms"><div class="capa"></div></div><div class="braco"><i></i></div><span class="rpm">33⅓</span><span class="led"></span></div>
+      <div class="etq"><small>${toc?'TOCANDO':'PAUSADO'}</small>${m.nome} – ${m.art}</div>
     </div>
     <h4 class="aseguir">A seguir <span>${lst.length}</span></h4>`+
-    (lst.length?lst.map((id,k)=>{const x=M[id];return `<div class="fita" data-k="${k}" style="--c:${x.c}"><div class="faixa"></div><div class="etq">${k<extra.length?'â–¸ ':''}${x.nome} â€“ ${x.art}</div><div class="faixa2"></div></div>`}).join(''):'<p class="vazio">fim da fita â€” nada na fila</p>');
+    (lst.length?lst.map((id,k)=>{const x=M[id];return `<div class="fita" data-k="${k}" style="--c:${x.c}"><div class="faixa"></div><div class="etq">${k<extra.length?'▸ ':''}${x.nome} – ${x.art}</div><div class="faixa2"></div></div>`}).join(''):'<p class="vazio">fim da fita — nada na fila</p>');
   document.querySelectorAll('.trk').forEach(e=>e.classList.toggle('on',+e.dataset.id==m.id))}
 
 fila.onclick=e=>{const f=e.target.closest('.fita[data-k]');if(!f)return;let k=+f.dataset.k;if(k<extra.length){const id=extra.splice(k,1)[0];ordem.splice(pos+1,0,id);pos++}else{pos+=k-extra.length+1}t=0;toc=true;render()};
@@ -516,22 +516,22 @@ blike.onclick=()=>{const id=atual().id,i=S.likes.indexOf(id);i<0?S.likes.push(id
 
 /* ---------- menu de playlist ---------- */
 let vista='inicio';
-function menuPl(id,x,y){menu.innerHTML=`<div data-a="fila">Adicionar Ã  fila</div>`+S.pls.map((p,i)=>`<div data-p="${i}">Adicionar a ${p.nome}</div>`).join('')+`<div data-a="nova">ï¼‹ Nova playlist</div>`;menu.style.display='block';menu.style.left=Math.max(4,Math.min(x,innerWidth-230))+'px';menu.style.top=Math.max(4,Math.min(y,innerHeight-menu.offsetHeight-10))+'px';menu.onclick=e=>{const d=e.target.dataset;if(d.a=='fila')extra.push(id);else if(d.a=='nova'){const n=prompt('Nome da playlist');if(n){S.pls.push({nome:n,m:[id]});salvar()}}else if(d.p){const p=S.pls[d.p];if(!p.m.includes(id))p.m.push(id);salvar()}menu.style.display='none';render();if(vista=='bib')bib()}}
+function menuPl(id,x,y){menu.innerHTML=`<div data-a="fila">Adicionar à fila</div>`+S.pls.map((p,i)=>`<div data-p="${i}">Adicionar a ${p.nome}</div>`).join('')+`<div data-a="nova">＋ Nova playlist</div>`;menu.style.display='block';menu.style.left=Math.max(4,Math.min(x,innerWidth-230))+'px';menu.style.top=Math.max(4,Math.min(y,innerHeight-menu.offsetHeight-10))+'px';menu.onclick=e=>{const d=e.target.dataset;if(d.a=='fila')extra.push(id);else if(d.a=='nova'){const n=prompt('Nome da playlist');if(n){S.pls.push({nome:n,m:[id]});salvar()}}else if(d.p){const p=S.pls[d.p];if(!p.m.includes(id))p.m.push(id);salvar()}menu.style.display='none';render();if(vista=='bib')bib()}}
 badd.onclick=e=>{menuPl(atual().id,e.clientX-200,e.clientY)};document.addEventListener('click',e=>{if(!e.target.closest('#menu,#badd'))menu.style.display='none'});
 
 /* ---------- telas ---------- */
 const lista=ids=>ids.map(id=>{const x=M[id];return `<div class="trk" data-id="${id}"><span>${x.nome} <small style="color:#888">${x.art}</small></span><span>${mmss(x.dur)}</span></div>`}).join('');
 function ligarTrk(ids){main.querySelectorAll('.trk').forEach(e=>{e.onclick=()=>tocarLista(ids,+e.dataset.id);e.oncontextmenu=ev=>{ev.preventDefault();menuPl(+e.dataset.id,ev.clientX,ev.clientY)}});render()}
-function inicio(){main.innerHTML='<h2 style="margin-top:0">Ãlbuns</h2><div class="row" id="alb"></div><h2>Artistas</h2><div class="row" id="art"></div>';alb.innerHTML=cores.map((c,i)=>`<div class="item" data-a="${i}"><div class="vinil" style="--c:${c}"><div class="disco"></div><div class="capa"></div></div><p>Ãlbum ${i+1}</p><small>Artista ${i+1}</small></div>`).join('');art.innerHTML=cores.slice(0,5).map((c,i)=>`<div class="item" data-a="${i}"><div class="cd" style="--c:${c}"></div><p>Artista ${i+1}</p><small>Artista</small></div>`).join('');main.querySelectorAll('.item').forEach(e=>e.onclick=()=>{const ids=M.filter(m=>m.alb==e.dataset.a).map(m=>m.id);tocarLista(ids,ids[0])})}
-function abrirPl(i){const p=S.pls[i];main.innerHTML=`<h2 style="margin-top:0">${p.nome}</h2><button class="btn" id="pp">â–¶ Tocar</button><button class="btn s" id="pa">AleatÃ³rio</button><button class="btn s" id="pr">Renomear</button><button class="btn s" id="px">Apagar</button><p style="color:#888;font-size:12px;margin:10px 0 8px;font-family:var(--f-mao)">BotÃ£o direito numa mÃºsica para mais opÃ§Ãµes.</p>`+lista(p.m);pp.onclick=()=>p.m.length&&tocarLista(p.m,p.m[0]);pa.onclick=()=>{shuf=true;p.m.length&&tocarLista(p.m,p.m[Math.random()*p.m.length|0])};pr.onclick=()=>{const n=prompt('Novo nome',p.nome);if(n){p.nome=n;salvar();abrirPl(i)}};px.onclick=()=>{if(confirm('Apagar '+p.nome+'?')){S.pls.splice(i,1);salvar();bib()}};ligarTrk(p.m)}
-function bib(){main.innerHTML='<h2 style="margin-top:0">Sua Biblioteca</h2><button class="btn" id="np">ï¼‹ Criar playlist</button><div class="pl" data-l="1" style="margin-top:8px"><i style="--c:#8b3be0"></i><div><b>MÃºsicas Curtidas</b><br><small style="color:#888">'+S.likes.length+' mÃºsicas</small></div></div>'+S.pls.map((p,i)=>`<div class="pl" data-i="${i}"><i style="--c:${cores[i%6]}"></i><div><b>${p.nome}</b><br><small style="color:#888">${p.m.length} mÃºsicas</small></div></div>`).join('');np.onclick=()=>{const n=prompt('Nome da playlist');if(n){S.pls.push({nome:n,m:[]});salvar();bib()}};main.querySelectorAll('.pl').forEach(e=>e.onclick=()=>{if(e.dataset.l){main.innerHTML='<h2 style="margin-top:0">MÃºsicas Curtidas</h2>'+lista(S.likes);ligarTrk(S.likes)}else abrirPl(+e.dataset.i)})}
-function buscar(){main.innerHTML='<input id="q" placeholder="O que vocÃª quer ouvir?"><div id="res" style="margin-top:14px"></div>';const f=()=>{const ids=M.filter(m=>(m.nome+' '+m.art).toLowerCase().includes(q.value.toLowerCase())).map(m=>m.id);res.innerHTML=lista(ids);ligarTrk(ids)};q.oninput=f;f();q.focus()}
+function inicio(){main.innerHTML='<h2 style="margin-top:0">Álbuns</h2><div class="row" id="alb"></div><h2>Artistas</h2><div class="row" id="art"></div>';alb.innerHTML=cores.map((c,i)=>`<div class="item" data-a="${i}"><div class="vinil" style="--c:${c}"><div class="disco"></div><div class="capa"></div></div><p>Álbum ${i+1}</p><small>Artista ${i+1}</small></div>`).join('');art.innerHTML=cores.slice(0,5).map((c,i)=>`<div class="item" data-a="${i}"><div class="cd" style="--c:${c}"></div><p>Artista ${i+1}</p><small>Artista</small></div>`).join('');main.querySelectorAll('.item').forEach(e=>e.onclick=()=>{const ids=M.filter(m=>m.alb==e.dataset.a).map(m=>m.id);tocarLista(ids,ids[0])})}
+function abrirPl(i){const p=S.pls[i];main.innerHTML=`<h2 style="margin-top:0">${p.nome}</h2><button class="btn" id="pp">▶ Tocar</button><button class="btn s" id="pa">Aleatório</button><button class="btn s" id="pr">Renomear</button><button class="btn s" id="px">Apagar</button><p style="color:#888;font-size:12px;margin:10px 0 8px;font-family:var(--f-mao)">Botão direito numa música para mais opções.</p>`+lista(p.m);pp.onclick=()=>p.m.length&&tocarLista(p.m,p.m[0]);pa.onclick=()=>{shuf=true;p.m.length&&tocarLista(p.m,p.m[Math.random()*p.m.length|0])};pr.onclick=()=>{const n=prompt('Novo nome',p.nome);if(n){p.nome=n;salvar();abrirPl(i)}};px.onclick=()=>{if(confirm('Apagar '+p.nome+'?')){S.pls.splice(i,1);salvar();bib()}};ligarTrk(p.m)}
+function bib(){main.innerHTML='<h2 style="margin-top:0">Sua Biblioteca</h2><button class="btn" id="np">＋ Criar playlist</button><div class="pl" data-l="1" style="margin-top:8px"><i style="--c:#8b3be0"></i><div><b>Músicas Curtidas</b><br><small style="color:#888">'+S.likes.length+' músicas</small></div></div>'+S.pls.map((p,i)=>`<div class="pl" data-i="${i}"><i style="--c:${cores[i%6]}"></i><div><b>${p.nome}</b><br><small style="color:#888">${p.m.length} músicas</small></div></div>`).join('');np.onclick=()=>{const n=prompt('Nome da playlist');if(n){S.pls.push({nome:n,m:[]});salvar();bib()}};main.querySelectorAll('.pl').forEach(e=>e.onclick=()=>{if(e.dataset.l){main.innerHTML='<h2 style="margin-top:0">Músicas Curtidas</h2>'+lista(S.likes);ligarTrk(S.likes)}else abrirPl(+e.dataset.i)})}
+function buscar(){main.innerHTML='<input id="q" placeholder="O que você quer ouvir?"><div id="res" style="margin-top:14px"></div>';const f=()=>{const ids=M.filter(m=>(m.nome+' '+m.art).toLowerCase().includes(q.value.toLowerCase())).map(m=>m.id);res.innerHTML=lista(ids);ligarTrk(ids)};q.oninput=f;f();q.focus()}
 
-/* ---------- configuraÃ§Ãµes / cor do tema ---------- */
-const fundos={'EstÃºdio':'radial-gradient(120% 90% at 15% 0%,#241c17,#121010 65%)','Grafite':'#121212','Vinho':'linear-gradient(180deg,#4a1420,#140608)','Azul noite':'linear-gradient(180deg,#14284a,#060a14)','Verde musgo':'linear-gradient(180deg,#1f3a24,#070f08)','Ã‚mbar':'linear-gradient(180deg,#5a3a10,#140c04)','Roxo':'linear-gradient(180deg,#3a1a5a,#0c0614)','Creme':'linear-gradient(180deg,#5c5446,#1e1b16)'};
-const FPAD=fundos['EstÃºdio'];
+/* ---------- configurações / cor do tema ---------- */
+const fundos={'Estúdio':'radial-gradient(120% 90% at 15% 0%,#241c17,#121010 65%)','Grafite':'#121212','Vinho':'linear-gradient(180deg,#4a1420,#140608)','Azul noite':'linear-gradient(180deg,#14284a,#060a14)','Verde musgo':'linear-gradient(180deg,#1f3a24,#070f08)','Âmbar':'linear-gradient(180deg,#5a3a10,#140c04)','Roxo':'linear-gradient(180deg,#3a1a5a,#0c0614)','Creme':'linear-gradient(180deg,#5c5446,#1e1b16)'};
+const FPAD=fundos['Estúdio'];
 const apFundo=v=>centro.style.setProperty('--fundo',v);apFundo(S.fundo||FPAD);
-function config(){main.innerHTML='<h2 style="margin-top:0">ConfiguraÃ§Ãµes</h2><h3>Cor do tema</h3><p style="color:#aaa;font-size:13px">Muda o fundo da tela principal. A estante continua de madeira.</p><div class="cores" id="cs"></div><input type="color" id="cp" value="#121212"> <small style="color:#aaa">ou escolha uma cor livre</small>';
+function config(){main.innerHTML='<h2 style="margin-top:0">Configurações</h2><h3>Cor do tema</h3><p style="color:#aaa;font-size:13px">Muda o fundo da tela principal. A estante continua de madeira.</p><div class="cores" id="cs"></div><input type="color" id="cp" value="#121212"> <small style="color:#aaa">ou escolha uma cor livre</small>';
   cs.innerHTML=Object.entries(fundos).map(([n,v])=>`<button title="${n}" data-v="${v}" style="background:${v}" class="${(S.fundo||FPAD)==v?'on':''}"></button>`).join('');
   cs.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fundo=b.dataset.v;apFundo(S.fundo);salvar();config()};
   cp.oninput=()=>{S.fundo=`linear-gradient(180deg,${cp.value},#050505)`;apFundo(S.fundo);salvar()}}
@@ -539,16 +539,16 @@ function config(){main.innerHTML='<h2 style="margin-top:0">ConfiguraÃ§Ãµes</
 /* ---------- estante de fitas ---------- */
 let sel=null;
 function estante(){const e=document.getElementById('estante');nfitas.textContent=S.pls.length+1;
-  e.innerHTML=`<div class="lomb ${sel=='l'?'on':''}" data-l="1" style="--c:#8b3be0"><b></b><span>â™¥ MÃºsicas Curtidas</span><b></b></div>`+S.pls.map((p,i)=>`<div class="lomb ${sel===i?'on':''}" data-i="${i}" style="--c:${cores[i%6]}"><b></b><span>${p.nome}</span><b></b></div>`).join('')+'<div class="lomb nova" data-n="1">ï¼‹ Nova fita</div>';
-  e.onclick=ev=>{const x=ev.target.closest('.lomb');if(!x)return;if(x.dataset.n){const n=prompt('Nome da playlist');if(n){S.pls.push({nome:n,m:[]});salvar();sel=S.pls.length-1;abrirPl(sel)}}else if(x.dataset.l){sel='l';main.innerHTML='<h2 style="margin-top:0">MÃºsicas Curtidas</h2>'+lista(S.likes);ligarTrk(S.likes)}else{sel=+x.dataset.i;abrirPl(sel)}nav.querySelectorAll('a').forEach(a=>a.classList.remove('on'));estante()}}
+  e.innerHTML=`<div class="lomb ${sel=='l'?'on':''}" data-l="1" style="--c:#8b3be0"><b></b><span>♥ Músicas Curtidas</span><b></b></div>`+S.pls.map((p,i)=>`<div class="lomb ${sel===i?'on':''}" data-i="${i}" style="--c:${cores[i%6]}"><b></b><span>${p.nome}</span><b></b></div>`).join('')+'<div class="lomb nova" data-n="1">＋ Nova fita</div>';
+  e.onclick=ev=>{const x=ev.target.closest('.lomb');if(!x)return;if(x.dataset.n){const n=prompt('Nome da playlist');if(n){S.pls.push({nome:n,m:[]});salvar();sel=S.pls.length-1;abrirPl(sel)}}else if(x.dataset.l){sel='l';main.innerHTML='<h2 style="margin-top:0">Músicas Curtidas</h2>'+lista(S.likes);ligarTrk(S.likes)}else{sel=+x.dataset.i;abrirPl(sel)}nav.querySelectorAll('a').forEach(a=>a.classList.remove('on'));estante()}}
 
-/* ---------- temas retrÃ´ (players) ---------- */
-const TEMAS=[['fita','Fita Cassete','Deck com carretÃ©is que enrolam','#e0433b','<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><circle cx="16" cy="11" r="2"/><path d="M7 19l2-3h6l2 3"/>'],
+/* ---------- temas retrô (players) ---------- */
+const TEMAS=[['fita','Fita Cassete','Deck com carretéis que enrolam','#e0433b','<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><circle cx="16" cy="11" r="2"/><path d="M7 19l2-3h6l2 3"/>'],
   ['vitrola','Vitrola','Toca-discos de madeira','#e0b23b','<rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="10" cy="12" r="6"/><circle cx="10" cy="12" r="1.5"/><path d="M19 6l-4 9"/>'],
-  ['gramofone','Gramofone','Corneta de latÃ£o, anos 20','#e07a3b','<path d="M4 20h12M6 20v-3h8v3M10 17l3-5M13 12C11 8 8 6 3 5c1 5 5 8 10 7z"/>'],
+  ['gramofone','Gramofone','Corneta de latão, anos 20','#e07a3b','<path d="M4 20h12M6 20v-3h8v3M10 17l3-5M13 12C11 8 8 6 3 5c1 5 5 8 10 7z"/>'],
   ['vhs','VHS','TV de tubo + videocassete','#3b82e0','<rect x="2" y="4" width="16" height="12" rx="2"/><path d="M20 7v6M7 20h6M10 16v4"/>'],
-  ['mp4','iPod','Roda de clique clÃ¡ssica','#3be09a','<rect x="6" y="2" width="12" height="20" rx="3"/><rect x="8" y="4" width="8" height="6" rx="1"/><circle cx="12" cy="16" r="3"/>']];
-function temas(){main.innerHTML='<h2 style="margin-top:0">Temas retrÃ´</h2><div class="temas">'+TEMAS.map(([id,n,d,c,p])=>`<a class="tema" href="../${id}/index.html" style="--c:${c}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i><b>${n}</b><small>${d}</small></a>`).join('')+'</div>'}
+  ['mp4','iPod','Roda de clique clássica','#3be09a','<rect x="6" y="2" width="12" height="20" rx="3"/><rect x="8" y="4" width="8" height="6" rx="1"/><circle cx="12" cy="16" r="3"/>']];
+function temas(){main.innerHTML='<h2 style="margin-top:0">Temas retrô</h2><div class="temas">'+TEMAS.map(([id,n,d,c,p])=>`<a class="tema" href="../${id}/index.html" style="--c:${c}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i><b>${n}</b><small>${d}</small></a>`).join('')+'</div>'}
 
 nav.onclick=e=>{const a=e.target.closest('a[data-v]');if(!a)return;sel=null;nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');vista=a.dataset.v;({inicio,bib,buscar,config,temas})[vista]();estante()};
 
@@ -558,7 +558,7 @@ knob.onwheel=e=>{e.preventDefault();volume=Math.max(0,Math.min(100,volume+(e.del
 knob.onmousedown=e=>{const y0=e.clientY,v0=volume;const mv=ev=>{volume=Math.max(0,Math.min(100,Math.round(v0+(y0-ev.clientY)/2)));girar()};const up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up)};addEventListener('mousemove',mv);addEventListener('mouseup',up)};
 let vl=0,vr=0;setInterval(()=>{const g=volume/100;if(toc){vl=vl*.55+(.35+Math.random()*.6)*g*.45;vr=vr*.55+(.35+Math.random()*.6)*g*.45}else{vl*=.6;vr*=.6}vuL.style.setProperty('--a',(-45+vl*95)+'deg');vuR.style.setProperty('--a',(-45+vr*95)+'deg')},110);
 
-/* ---------- botÃ£o Spotify: texto em <span> + LED de estado ---------- */
+/* ---------- botão Spotify: texto em <span> + LED de estado ---------- */
 (function(){const b=btnSpotify,sp=b.querySelector('span');
   // spotify.js troca b.textContent; isso recria o <span> e atualiza o LED
   const ver=()=>{const tx=b.textContent.trim();if(!b.querySelector('span')||b.childNodes.length>1||b.firstChild.nodeType===3){ob.disconnect();b.innerHTML='<span></span>';b.firstChild.textContent=tx;ob.observe(b,{childList:true,characterData:true,subtree:true})}
