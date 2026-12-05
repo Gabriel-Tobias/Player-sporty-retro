@@ -1,4 +1,4 @@
-﻿// ===== ponte3: temas em tela cheia, na mesma pagina e na mesma conexao =====
+// ===== ponte3: temas em tela cheia, na mesma pagina e na mesma conexao =====
 (function(){
 const ORD=['fita','vitrola','vhs','gramofone','mp4'],NOME={fita:'FITA CASSETE',vitrola:'VITROLA',vhs:'VHS',gramofone:'GRAMOFONE',mp4:'iPOD'};
 const c=document.createElement('style');c.textContent=`
@@ -90,4 +90,6 @@ const t0=temas;temas=function(){t0();main.querySelectorAll('.tema').forEach(a=>{
 const w=setInterval(()=>{if(!P)return;clearInterval(w);P.addListener('player_state_changed',()=>setTimeout(atual,60));},500);
 window.TelaCheia={abrir,fechar};try{botaoDeck()}catch(e){}
 })();
-(function(){const go=e=>{if(e.target.closest('button'))return;const t=typeof temaDeck!='undefined'&&temaDeck?temaDeck:(localStorage.temaTela||'vitrola');window.TelaCheia&&TelaCheia.abrir(t);};['mnome','mart','mcapa'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.cursor='pointer';el.title='Abrir em tela cheia';el.addEventListener('click',go);}});})();
+(function(){const go=e=>{if(e.target.closest('button'))return;const t=typeof temaDeck!='undefined'&&temaDeck?temaDeck:(localStorage.temaTela||'vitrola');window.TelaCheia&&TelaCheia.abrir(t);};['mcapa'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.cursor='pointer';el.title='Abrir em tela cheia';el.addEventListener('click',go);}});})();
+
+(function(){const el=document.getElementById('mart');if(!el)return;el.style.cursor='pointer';el.title='Abrir artista';el.addEventListener('click',async e=>{e.stopPropagation();try{const j=await get('/me/player/currently-playing');const a=j&&j.item&&j.item.artists&&j.item.artists[0];if(!a)return;const d=await get('/artists/'+a.id).catch(()=>null);abreArt(d||{id:a.id,name:a.name,uri:a.uri,images:[]});if(window.TelaCheia)try{TelaCheia.fechar()}catch(_){}}catch(_){}});})();
