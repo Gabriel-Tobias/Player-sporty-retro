@@ -90,3 +90,4 @@ const t0=temas;temas=function(){t0();main.querySelectorAll('.tema').forEach(a=>{
 const w=setInterval(()=>{if(!P)return;clearInterval(w);P.addListener('player_state_changed',()=>setTimeout(atual,60));},500);
 window.TelaCheia={abrir,fechar};try{botaoDeck()}catch(e){}
 })();
+(function(){const go=e=>{if(e.target.closest('button'))return;const t=typeof temaDeck!='undefined'&&temaDeck?temaDeck:(localStorage.temaTela||'vitrola');window.TelaCheia&&TelaCheia.abrir(t);};['mnome','mart','mcapa'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.cursor='pointer';el.title='Abrir em tela cheia';el.addEventListener('click',go);}});})();
