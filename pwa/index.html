@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-br">
 <head>
 <meta charset="utf-8">
@@ -450,7 +450,7 @@ footer::after{right:-16px;border-radius:0 10px 10px 0}
   <div class="lado">
     <div class="vus"><div class="vu"><i id="vuL"></i><span>L</span></div><div class="vu"><i id="vuR"></i><span>R</span></div></div>
     <button id="blike" title="Curtir"></button><button id="badd" title="Adicionar à playlist"></button>
-    <div class="anel" id="anel"><div class="knob" id="knob" title="Volume (arraste ou role)"><i></i></div></div><span id="vol">70</span>
+    <div class="anel" id="anel"><div class="knob" id="knob" title="Volume (arraste ou role)"><i></i></div></div><span id="vol"></span>
   </div>
 </footer>
 <div id="menu"></div>
@@ -552,7 +552,7 @@ function temas(){main.innerHTML='<h2 style="margin-top:0">Temas retrô</h2><div 
 nav.onclick=e=>{const a=e.target.closest('a[data-v]');if(!a)return;sel=null;nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');vista=a.dataset.v;({inicio,bib,buscar,config,temas})[vista]();estante()};
 
 /* ---------- volume + VU ---------- */
-let volume=70;function girar(){knob.style.setProperty('--r',(volume*2.7-135)+'deg');anel.style.setProperty('--v',volume);vol.textContent=volume}
+let volume=+localStorage.vol||70;function girar(){localStorage.vol=volume;knob.style.setProperty('--r',(volume*2.7-135)+'deg');anel.style.setProperty('--v',volume);vol.textContent=volume}
 knob.onwheel=e=>{e.preventDefault();volume=Math.max(0,Math.min(100,volume+(e.deltaY<0?5:-5)));girar()};
 knob.onmousedown=e=>{const y0=e.clientY,v0=volume;const mv=ev=>{volume=Math.max(0,Math.min(100,Math.round(v0+(y0-ev.clientY)/2)));girar()};const up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up)};addEventListener('mousemove',mv);addEventListener('mouseup',up)};
 let vl=0,vr=0;setInterval(()=>{const g=volume/100;if(toc){vl=vl*.55+(.35+Math.random()*.6)*g*.45;vr=vr*.55+(.35+Math.random()*.6)*g*.45}else{vl*=.6;vr*=.6}vuL.style.setProperty('--a',(-45+vl*95)+'deg');vuR.style.setProperty('--a',(-45+vr*95)+'deg')},110);
@@ -569,6 +569,6 @@ let vl=0,vr=0;setInterval(()=>{const g=volume/100;if(toc){vl=vl*.55+(.35+Math.ra
 inicio();render();estante();girar();
 </script>
 
-<script src="ponte.js"></script><script src="ponte2.js"></script><script src="ponte3.js"></script><script src="ponte4.js"></script><script src="ponte5.js"></script><script src="ponte6.js"></script><script type="module" src="ponte7.js"></script><script type="module" src="ponte8.js"></script><script src="ponte9.js"></script><script src="ponte10.js"></script><script src="ponte11.js"></script><script src="https://sdk.scdn.co/spotify-player.js"></script>
+<script>girar()</script><script src="ponte.js"></script><script src="ponte2.js"></script><script src="ponte3.js"></script><script src="ponte4.js"></script><script src="ponte5.js"></script><script src="ponte6.js"></script><script type="module" src="ponte7.js"></script><script type="module" src="ponte8.js"></script><script src="ponte9.js"></script><script src="ponte10.js"></script><script src="ponte11.js"></script><script src="https://sdk.scdn.co/spotify-player.js"></script>
 </body>
 </html>

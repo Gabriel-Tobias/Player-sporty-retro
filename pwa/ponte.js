@@ -1,4 +1,4 @@
-const CLIENT_ID='7976f830ff0242a3b7082f56d6e4c84c', REDIRECT=(location.origin+'/');
+﻿const CLIENT_ID='7976f830ff0242a3b7082f56d6e4c84c', REDIRECT=(location.origin+'/');
 const SCOPES='streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n)).reduce((s,b)=>s+'abcdefghijklmnopqrstuvwxyz0123456789'[b%36],'');
 const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -51,8 +51,8 @@ setInterval(()=>{if(!st||st.paused)return;const pos=Math.min(st.position+(Date.n
  prog.style.width=(p*100)+'%';const f=fila.querySelector('.fita.tocando');if(f)f.style.setProperty('--p',p);},500);
 
 window.onSpotifyWebPlaybackSDKReady=()=>{const w=setInterval(()=>{if(!localStorage.t)return;clearInterval(w);status('carregando','Conectando...');
- P=new Spotify.Player({name:'Player Retro',getOAuthToken:cb=>{renovar().then(()=>cb(localStorage.t));},volume:0.7});
- P.addListener('ready',({device_id})=>{status('ok','Spotify conectado');api('/me/player','PUT',{device_ids:[device_id],play:false});});
+ P=new Spotify.Player({name:'Player Retro',getOAuthToken:cb=>{renovar().then(()=>cb(localStorage.t));},volume:(+localStorage.vol||70)/100});
+ P.addListener('ready',({device_id})=>{status('ok','Spotify conectado');api('/me/player','PUT',{device_ids:[device_id],play:false}).then(()=>{const v=+localStorage.vol||70;P.setVolume(v/100);api('/me/player/volume?volume_percent='+v+'&device_id='+device_id,'PUT');});});
  P.addListener('player_state_changed',s=>{st=s;marca=Date.now();toc=false;render();});
  P.addListener('authentication_error',()=>{delete localStorage.t;status('erro','Entrar de novo');});
  P.addListener('account_error',()=>status('erro','Precisa de Premium'));
