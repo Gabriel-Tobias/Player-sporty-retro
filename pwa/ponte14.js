@@ -1,4 +1,4 @@
-﻿// ===== ponte14: fitas da fila e da estante com cores e capa de cada musica/playlist =====
+// ===== ponte14: fitas da fila e da estante com cores e capa de cada musica/playlist =====
 (function(){
 var css=document.createElement('style');css.textContent=
 '.fita.fx:not(.tocando),.lomb.fx{background:linear-gradient(160deg,var(--k2),var(--k1))!important;box-shadow:inset 0 0 0 1px #ffffff26,inset 0 -5px 9px #0007,0 3px 8px #000a!important;transition:background .5s}'+
@@ -13,9 +13,11 @@ function pal(u){if(cache[u])return Promise.resolve(cache[u]);return new Promise(
 function img(arr){if(!arr||!arr.length)return '';var x=arr[arr.length-1];return (x&&x.url)||arr[0].url||'';}
 function veste(el,u){if(!u){el.classList.remove('fx');el.dataset.cap='';return;}if(el.dataset.cap==u&&el.classList.contains('fx'))return;el.dataset.cap=u;pal(u).then(function(p){if(!p||el.dataset.cap!=u)return;for(var x in p)el.style.setProperty('--'+x,p[x]);el.style.setProperty('--img',"url('"+u+"')");el.classList.add('fx');});}
 function filaLista(){try{if(typeof FQ!='undefined'&&FQ.length)return FQ;}catch(e){}try{return st.track_window.next_tracks||[];}catch(e){return [];}}
+var capL=(function(){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d'),gr=g.createLinearGradient(0,64,64,0);gr.addColorStop(0,'#3a1fb8');gr.addColorStop(1,'#a6b8e8');g.fillStyle=gr;g.fillRect(0,0,64,64);g.fillStyle='#fff';g.font='bold 38px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('\u2665',32,35);return c.toDataURL();})();
 function aplica(){
  var q=filaLista();document.querySelectorAll('#fila .fita[data-k]').forEach(function(f){var x=q[+f.dataset.k];var a=x&&(x.album?x.album.images:(x.images||(x.show&&x.show.images)));veste(f,img(a));});
  var P=[];try{P=PLS||[];}catch(e){}document.querySelectorAll('#estante .lomb[data-i]').forEach(function(l){var p=P[+l.dataset.i];veste(l,p?img(p.images):'');});
+ document.querySelectorAll('#estante .lomb[data-l]').forEach(function(l){veste(l,capL);});
 }
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(aplica,80)}).observe(document.body,{childList:true,subtree:true});setInterval(aplica,3000);aplica();
 })();
